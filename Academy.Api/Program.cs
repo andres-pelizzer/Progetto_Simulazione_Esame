@@ -41,8 +41,11 @@ builder.Services.AddAuthorization(o => o.FallbackPolicy =
     new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
 
 // il client Blazor gira su un'altra porta: senza CORS le chiamate falliscono
+var origine = builder.Configuration["FrontendOrigin"];
 builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
-    .WithOrigins("http://localhost:5289", "https://localhost:7206")
+    .WithOrigins(origine is null
+        ? ["http://localhost:5289", "https://localhost:7206"]
+        : [origine])
     .AllowAnyHeader()
     .AllowAnyMethod()));
 

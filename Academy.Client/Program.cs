@@ -10,7 +10,8 @@ builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
 
 // CAMBIA: prima puntava al client stesso (HostEnvironment.BaseAddress), ora punta all'API
-builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("http://localhost:5224") });
+var apiUrl = builder.Configuration["ApiUrl"] ?? "http://localhost:5224";
+builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(apiUrl) });
 
 builder.Services.AddAuthorizationCore();
 builder.Services.AddCascadingAuthenticationState();
