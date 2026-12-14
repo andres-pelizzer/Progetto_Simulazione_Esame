@@ -4,38 +4,46 @@
 
 <PageTitle>Login</PageTitle>
 
-<div class="mx-auto mt-5" style="max-width: 400px;">
-  <h1 class="mb-4">Academy aziendale</h1>
+<div class="login-page">
+  <div class="login-card">
+    <h1 class="mb-1">Academy aziendale</h1>
+    <p class="text-muted mb-4">Accedi per vedere i tuoi corsi</p>
 
-  <EditForm Model="_model" OnValidSubmit="Accedi">
-    <DataAnnotationsValidator />
+    <EditForm Model="_model" OnValidSubmit="Accedi">
+      <DataAnnotationsValidator />
 
-    <div class="mb-3">
-      <label class="form-label">Email</label>
-      <InputText class="form-control" @bind-Value="_model.Email" />
-      <ValidationMessage For="() => _model.Email" />
-    </div>
-    <div class="mb-3">
-      <label class="form-label">Password</label>
-      <InputText type="password" class="form-control" @bind-Value="_model.Password" />
-      <ValidationMessage For="() => _model.Password" />
-    </div>
-    
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <InputText class="form-control" @bind-Value="_model.Email" />
+        <ValidationMessage For="() => _model.Email" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <div class="password-wrap">
+          <InputText type="@(_mostra ? "text" : "password")" class="form-control" @bind-Value="_model.Password" />
+          <button type="button" class="toggle-password" @onclick="() => _mostra = !_mostra"
+                  aria-label="@(_mostra ? "Nascondi password" : "Mostra password")">
+            <i class="bi @(_mostra ? "bi-eye-slash" : "bi-eye")"></i>
+          </button>
+        </div>
+        <ValidationMessage For="() => _model.Password" />
+      </div>
 
-    @if (_errore is not null)
-    {
-      <div class="alert alert-danger">@_errore</div>
-    }
+      @if (_errore is not null)
+      {
+        <div class="alert alert-danger">@_errore</div>
+      }
 
-    <button class="btn btn-primary w-100" disabled="@_inCorso">
-      @(_inCorso ? "Accesso in corso..." : "Accedi")
-    </button>
-  </EditForm>
- 
+      <button class="btn btn-primary w-100" disabled="@_inCorso">
+        @(_inCorso ? "Accesso in corso..." : "Accedi")
+      </button>
+    </EditForm>
+  </div>
 </div>
 
 @code {
   private readonly LoginRequest _model = new();
+  private bool _mostra;
   private string? _errore;
   private bool _inCorso;
 

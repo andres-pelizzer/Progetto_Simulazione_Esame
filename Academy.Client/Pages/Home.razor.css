@@ -1,0 +1,46 @@
+.login-page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: #eef1f7;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border-top: 4px solid #1b6ec2;
+}
+
+.login-card h1 {
+  font-size: 1.6rem;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap ::deep .form-control {
+  padding-right: 2.75rem;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: #6c757d;
+}
+
+.toggle-password:hover {
+  color: #212529;
+}
